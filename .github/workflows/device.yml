@@ -1,0 +1,39 @@
+name: Verify real on-device inference
+on:
+  push:
+    branches: [verify-device]
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Prepare an isolated browser profile
+        run: |
+          node --version
+          google-chrome --version
+          nproc
+          free -h
+          df -h /
+          if [ "${GITHUB_ACTIONS}" = "true" ] && [ -d /opt/hostedtoolcache/CodeQL ]; then
+            sudo rm -rf -- /opt/hostedtoolcache/CodeQL
+          fi
+          if [ "${GITHUB_ACTIONS}" = "true" ] && [ -d /usr/local/lib/android/sdk ]; then
+            sudo rm -rf -- /usr/local/lib/android/sdk
+          fi
+          df -h /
+      - run: npm install --no-save --package-lock=false playwright-core
+      - name: Run actual Firebase device-only review
+        run: xvfb-run -a node scripts/verify-real-device.mjs
+      - name: Upload the bounded verification record
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: real-device-verification
+          path: device-verification/
+          retention-days: 14
