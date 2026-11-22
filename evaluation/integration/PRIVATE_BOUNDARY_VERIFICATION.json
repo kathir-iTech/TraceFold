@@ -1,0 +1,8 @@
+{
+  "target": "https://tracefold-3447.web.app",
+  "deviceAvailability": "Device model: unavailable. Manual review works on every device. Contextual AI uses device-only inference with no cloud fallback.",
+  "privateStageProviderCalls": 0,
+  "privateStageMessage": "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)",
+  "approvedFallbackSource": "IN_CLOUD",
+  "passed": true
+}

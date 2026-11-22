@@ -1,0 +1,6 @@
+{
+  "test": "Request without App Check token",
+  "httpStatus": 401,
+  "rejected": true,
+  "reason": "Firebase App Check token is invalid."
+}

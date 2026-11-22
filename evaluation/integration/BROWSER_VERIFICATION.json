@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Initial real deterministic workspace relation is preserved.",
+    "Collapsed-alias counterexample is visibly detected.",
+    "Exact outbound review excludes seeded originals and supports approval.",
+    "Approved deterministic handoff and evidence packet download.",
+    "A privacy edit invalidates approval and disables export.",
+    "Missing body does not receive a preserved badge.",
+    "Reopened packet is not recertified against an unavailable source.",
+    "Connection dialog dismisses with Escape.",
+    "Mobile evidence review fits the viewport."
+  ],
+  "errors": [],
+  "outbound": [],
+  "passed": true
+}

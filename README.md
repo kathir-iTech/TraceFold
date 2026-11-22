@@ -2,6 +2,8 @@
 
 **Hide the identities. Keep the evidence.**
 
+[Open the live workbench](https://tracefold-3447.web.app) · [Executed verification and limits](docs/VERIFICATION.md)
+
 TraceFold prepares a network incident for a useful bug handoff. Import a HAR, select the relevant requests, review private fields and aliases, check whether selected relationships survive the transformation, then generate and export a report tied to the retained evidence.
 
 The first screen opens a clearly labeled synthetic workspace mismatch. A request targets workspace B while a returned document belongs to workspace A. Consistent aliases preserve that mismatch; collapsing every identifier to one placeholder hides it. The checker exposes the loss.

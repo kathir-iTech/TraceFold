@@ -1,0 +1,19 @@
+{
+  "ownedCapture": true,
+  "workerImport": true,
+  "relation": true,
+  "cloudSource": "IN_CLOUD",
+  "privateCanarySent": false,
+  "providerRequests": [
+    {
+      "endpoint": "https://content-firebaseappcheck.googleapis.com/v1/projects/studio-7557973291-b7593/apps/1:952998128070:web:b46444fd728eeb96e5aac7:exchangeRecaptchaEnterpriseToken",
+      "status": 200
+    },
+    {
+      "endpoint": "https://firebasevertexai.googleapis.com/v1beta/projects/studio-7557973291-b7593/models/gemini-3.5-flash-lite:generateContent",
+      "status": 200
+    }
+  ],
+  "failure": null,
+  "passed": true
+}
