@@ -27,9 +27,12 @@ try{
    await page.waitForFunction(async()=>await globalThis.LanguageModel.availability({expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]})==='available',{},{timeout:600000});
  }
  await page.getByRole('button',{name:/Close connections/i}).click();
+ // Native weights may be ready before the original model-creation promise settles.
+ // A normal reload releases that pending session and tests a fresh real SDK call.
+ await page.reload({waitUntil:'networkidle'});
  await page.getByRole('tab',{name:/Review privacy|Review sharing/i}).click();
  await page.getByRole('button',{name:/Review on device/i}).click();
- await page.locator('[role=status]').filter({hasText:'ON_DEVICE'}).waitFor({timeout:180000});
+ await page.locator('[role=status]').filter({hasText:'ON_DEVICE'}).waitFor({timeout:240000});
  record.sdkSource='ON_DEVICE';record.result=await page.locator('[role=status]').filter({hasText:'ON_DEVICE'}).innerText();record.passed=true;
  await page.screenshot({path:path.join(output,'firebase-on-device.png'),fullPage:true});
  const internals=await context.newPage();try{await internals.goto('chrome://on-device-internals');record.modelInternals=(await internals.locator('body').innerText()).slice(0,12000);}catch{}
