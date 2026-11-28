@@ -27,3 +27,7 @@ Imported evidence packets cannot prove preservation against a missing source. Th
 ## Reporting a problem
 
 Do not attach a private HAR or credential to a public issue. Reproduce with the bundled synthetic capture or provide a minimal sanitized example. Include the application version, browser and the affected field/check reference.
+
+## Automated browser attestation
+
+Production uses reCAPTCHA Enterprise at the configured 0.5 threshold. Automated browsers may be rejected even with a valid site token. Release automation uses an explicitly registered, temporary App Check debug credential in an isolated browser, then revokes it. No debug credential is shipped in the application or source. A model request without a valid App Check token is rejected. This testing route follows [Firebase's documented CI procedure](https://firebase.google.com/docs/app-check/web/debug-provider).

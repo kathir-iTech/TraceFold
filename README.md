@@ -52,6 +52,8 @@ The local deterministic workflow needs no account. For real Firebase calls, copy
 
 The hosted project uses Spark without billing. Free quotas are finite; provider failures leave the reviewed packet and local handoff available. On-device inference needs supported desktop Chrome, eligible hardware, sufficient storage and a downloaded model. [Current Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) · [Chrome requirements](https://developer.chrome.com/docs/ai/prompt-api)
 
+Real device-only execution passed on Chrome 158 through Firebase AI Logic: 12 fields reviewed and four accepted suggestions, actual source `ON_DEVICE`. [Recorded run (attempt 2)](https://github.com/kathir-iTech/TraceFold/actions/runs/46038028025/attempts/2) · [Bounded evidence](evaluation/integration/ON_DEVICE_VERIFICATION.json). Device support varies; this was a supported hosted computer.
+
 ## Verify
 
 ```sh
@@ -82,3 +84,7 @@ When forking, change `.firebaserc` and `firebase.json` to your own project and h
 ## License and provenance
 
 Apache-2.0 for new application code. React, Firebase, Vite, Lucide and other dependencies retain their own licenses. Locally served DM Sans and Manrope fonts include SIL OFL notices. This is a new implementation for #BuildHybridAI 2026, developed with AI coding assistance. Previous projects informed interaction research; their application code was not copied. [Architecture](docs/ARCHITECTURE.md) · [Assets](docs/ASSETS.md) · [Submission readiness](docs/SUBMISSION_READINESS.md)
+
+## Optional browser checks
+
+Install `playwright-core` in a disposable checkout (`npm install --no-save --package-lock=false playwright-core`), with Chrome installed. Run `node scripts/verify-ui.mjs https://tracefold-3447.web.app`. Automated cloud checks require your own registered App Check test credential through `TRACEFOLD_TEST_APPCHECK`; keep it out of files and revoke it afterward. Normal production browser protection remains active. Screenshots and results go to ignored `test-results/`. The separate **Real on-device verification** workflow is manually dispatched on a supported hosted runner; it uses a real model and never treats cloud fallback as a device pass.

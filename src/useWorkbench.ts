@@ -162,10 +162,14 @@ export function useWorkbench() {
     try {
       await fn();
     } catch (e) {
-      setError(
+      const message =
         e instanceof Error
           ? e.message
-          : "This action could not finish. Your local review remains available.",
+          : "This action could not finish. Your local review remains available.";
+      setError(
+        /App Check token is invalid|App attestation failed/i.test(message)
+          ? "Google could not verify this browser. Try a regular Chrome window with JavaScript enabled, then retry. Your local handoff and downloads remain available."
+          : message,
       );
     } finally {
       operation.current = false;

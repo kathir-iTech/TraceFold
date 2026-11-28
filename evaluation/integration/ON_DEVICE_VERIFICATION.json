@@ -1,0 +1,20 @@
+{
+  "testedAt": "2026-11-28T00:47:25.878Z",
+  "platform": "linux",
+  "cores": 4,
+  "ramBytes": 16760320000,
+  "freeProfileBytes": 103160684544,
+  "site": "https://tracefold-3447.web.app",
+  "browser": "158.0.8127.36",
+  "availability": [
+    {
+      "seconds": 0,
+      "value": "downloadable"
+    }
+  ],
+  "sdkSource": "ON_DEVICE",
+  "passed": true,
+  "result": "4 suggestions from 12/12 fields. Actual source: ON_DEVICE. Review suggestions and remaining fields.",
+  "modelInternals": "Internal debugging pages are currently disabled.\n\nThese pages are intended for use by Chrome developers, and may not be actively maintained or tested. To enable them, navigate to chrome://chrome-urls, click the button to enable debug pages, and then navigate to this page again.",
+  "workflow": "https://github.com/kathir-iTech/TraceFold/actions/runs/46038028025/attempts/2"
+}

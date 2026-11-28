@@ -1,0 +1,21 @@
+{
+  "target": "https://tracefold-3447.web.app",
+  "checks": [
+    "The primary workspace mismatch is understandable on entry.",
+    "Desktop columns have a positive gap and no overlap.",
+    "A lost selected fact blocks approval.",
+    "Credentials stay locked and the shared packet omits seeded private originals.",
+    "Approval automatically creates and displays a useful local handoff.",
+    "Report and evidence exports download from the approved revision.",
+    "A real Firebase cloud explanation renders with actual inference-source attribution.",
+    "Privacy edits invalidate previous approval and export access.",
+    "Reopened shared evidence is never recertified against a missing original.",
+    "Device dialog supports keyboard dismissal and focus return.",
+    "In-app instructions explain HAR input, review and export without requiring external documentation.",
+    "The reviewer page exposes source, runtime integration and measured limitations.",
+    "Five viewport widths fit without page overflow, including 360px mobile."
+  ],
+  "errors": [],
+  "passed": true,
+  "attestation": "Temporary registered App Check debug credential in isolated automated browser; production provider unchanged."
+}

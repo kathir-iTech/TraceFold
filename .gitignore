@@ -5,6 +5,7 @@ dist/
 .firebase/
 *.log
 test-results/
+device-verification/
 playwright-report/
 config.local.json
 *.tsbuildinfo

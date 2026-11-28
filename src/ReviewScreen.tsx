@@ -790,6 +790,7 @@ function Privacy({ w }: { w: Workbench }) {
                 );
                 if (!w.stale(revision)) {
                   w.setSuggestions(result.ids);
+                  w.setAvailability("available");
                   w.setFilter("suggested");
                   w.setNotice(
                     `${result.ids.length} suggestions from ${result.reviewed}/${result.total} fields. Actual source: ${result.source}. Review suggestions and remaining fields.`,
@@ -1268,6 +1269,20 @@ function Project({ availability }: { availability: string }) {
       </section>
       <section>
         <h2>What has actually been evaluated</h2>
+        <p>
+          Real device-only review passed on Chrome 158 using Firebase AI Logic:
+          12 fields reviewed, four suggestions accepted, actual SDK source
+          <code> ON_DEVICE</code>. This ran on a free hosted computer; support
+          on your own device can differ.{" "}
+          <a
+            href="https://github.com/kathir-iTech/TraceFold/actions/runs/46038028025/attempts/2"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View the recorded run
+          </a>
+          .
+        </p>
         <p>
           The repository includes core tests, browser and production integration
           records, and a 24-case controlled comparison. The consistent-alias

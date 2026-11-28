@@ -1,6 +1,6 @@
 # Submission readiness
 
-Reviewed 27 November 2026. This is a release checklist, not an eligibility certificate.
+Reviewed 28 November 2026. This is a release checklist, not an eligibility certificate.
 
 ## Available for review
 
@@ -10,10 +10,12 @@ Reviewed 27 November 2026. This is a release checklist, not an eligibility certi
 - Firebase AI Logic runtime integration: private review uses `ONLY_ON_DEVICE`; approved reports use `PREFER_ON_DEVICE` or the explicit `ONLY_IN_CLOUD` action. The UI reports the SDK's actual execution source.
 - reCAPTCHA Enterprise App Check configured for the hosted web application. No private capture is sent to cloud generation; the adapter receives only the approved packet.
 - Synthetic examples and local report/export work without a model download. They demonstrate the workflow and are labeled synthetic.
+- Real device inference passed on a supported hosted Chrome computer: [successful run, attempt 2](https://github.com/kathir-iTech/TraceFold/actions/runs/46038028025/attempts/2), with accepted output and actual SDK source `ON_DEVICE`. The owner's own laptop remains unsupported. This technical check is complete; include the real result in the demonstration.
+
+- Sixteen core tests, the hosted 13-check browser workflow, actual cloud generation and actual device-only review have passed. Production App Check enforcement is retained.
 
 ## Required before submission
 
-- **Real device inference evidence is pending.** This owner's laptop reports its local model unavailable. A separate public hosted-runner experiment downloads a real Chrome model and attempts Firebase device-only review; a download or an available API alone is not an inference pass. Do not describe it as verified until the SDK returns `ON_DEVICE` with accepted output.
 - Create the English demonstration video, within the event's duration limit, showing the actual app and the verified platform behavior. Do not present a replay, fixture or cloud fallback as local inference.
 - Owner reviews the final Devpost fields, confirms eligibility and team information, and submits. The signed-in submission form has not been independently inspected.
 - Keep the live application accessible during judging and check cloud quota before recording and submission.
