@@ -1,23 +1,58 @@
 # TraceFold
 
-**Hide the identities. Keep the evidence.**
+**Share the bug. Keep the evidence.**
 
-[Open the live workbench](https://tracefold-3447.web.app) · [Executed verification and limits](docs/VERIFICATION.md)
+[Open the app](https://tracefold-3447.web.app) · [How to use](https://tracefold-3447.web.app/#guide) · [Project & proof](https://tracefold-3447.web.app/#project) · [Checks](../../actions/workflows/verify.yml)
 
-TraceFold prepares a network incident for a useful bug handoff. Import a HAR, select the relevant requests, review private fields and aliases, check whether selected relationships survive the transformation, then generate and export a report tied to the retained evidence.
+TraceFold turns a private browser network capture into a reviewable bug handoff. Remove credentials and private context, keep useful identities distinct through aliases, and check whether selected relationships survive. Only the exact revision you approve can reach cloud analysis or an export.
 
-The first screen opens a clearly labeled synthetic workspace mismatch. A request targets workspace B while a returned document belongs to workspace A. Consistent aliases preserve that mismatch; collapsing every identifier to one placeholder hides it. The checker exposes the loss.
+![TraceFold workbench showing the workspace mismatch before sharing](docs/images/workbench.png)
 
-## Run
+## Try the judge path
 
-Requires Node.js 22.12+ and a modern browser.
+No sign-in or API key is needed on the hosted app.
+
+1. **Select evidence:** the synthetic example requests workspace A but receives a document belonging to B. The comparison makes that mismatch visible with shared aliases.
+2. **Try collapsing aliases:** one generic placeholder hides the difference. Turn the switch off to restore it.
+3. **Review sharing:** inspect original and shared values side by side. Credentials stay locked to Remove. Open the exact JSON packet, confirm your review, then select **Approve & continue**.
+4. **Build handoff:** a deterministic local report appears immediately. Optionally choose **Explain approved evidence** for a real Firebase model call. The report identifies the actual inference source and separates observations from hypotheses.
+5. **Export:** download the Markdown report or evidence JSON. Reopen JSON with **Import HAR**; source preservation is marked unverified because the private original is absent.
+
+[Judge walkthrough](docs/JUDGE_GUIDE.md) · [Executed verification](docs/VERIFICATION.md) · [Privacy boundaries](docs/PRIVACY.md)
+
+## Why this workflow
+
+A sanitized capture can remove the clue that made a bug understandable. In the example, replacing both workspace IDs with one placeholder hides their inequality. Consistent aliases preserve that distinction; TraceFold then checks the selected fact and exposes its outcome before sharing.
+
+HAR sanitization, stable pseudonyms and AI bug reports are existing techniques. The proposed contribution is the complete review and evidence-checking workflow. The consistent-alias baseline ties on retained values in our controlled comparison. We do not claim a new alias algorithm, universal privacy, proven root cause or measured superiority over existing products.
+
+## Firebase at runtime
+
+| Stage                  | Actual implementation                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Private context review | Firebase AI Logic `ONLY_ON_DEVICE`; suggests existing sensitive field IDs for user review. There is no raw-content cloud fallback.    |
+| Approved explanation   | `PREFER_ON_DEVICE`, or explicitly `ONLY_IN_CLOUD`, on the approved packet only. `inferenceSource` is validated from the SDK response. |
+| Request protection     | Firebase App Check with reCAPTCHA Enterprise; unauthorized requests are rejected. No debug token is shipped.                          |
+| Core task and recovery | Browser-local parsing, review, scoped relationship checks and deterministic report/export.                                            |
+
+The SDK is imported and actually called in [src/ai.ts](src/ai.ts). Runtime configuration and documented limits are in [architecture](docs/ARCHITECTURE.md) and [verification](docs/VERIFICATION.md). A model-unavailable state is never presented as an inference pass.
+
+## Run locally
+
+Node.js 24 is used in CI; Node.js 22.12+ is supported.
 
 ```sh
+git clone https://github.com/kathir-iTech/TraceFold.git
+cd TraceFold
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The deterministic workflow needs no account. Private captures remain in browser memory. Do not import captures you are not authorized to inspect.
+The local deterministic workflow needs no account. For real Firebase calls, copy `.env.example` to `.env.local`, add your **public web app configuration** and **public App Check site key**, activate Firebase AI Logic with Gemini Developer API, and register the intended origin in App Check. Verify a model available to your project's free tier. Never place passwords, service-account keys or debug credentials in source.
+
+The hosted project uses Spark without billing. Free quotas are finite; provider failures leave the reviewed packet and local handoff available. On-device inference needs supported desktop Chrome, eligible hardware, sufficient storage and a downloaded model. [Current Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) · [Chrome requirements](https://developer.chrome.com/docs/ai/prompt-api)
+
+## Verify
 
 ```sh
 npm test
@@ -25,52 +60,25 @@ npm run evaluate
 npm run build
 ```
 
-## Core workflow
+Tests cover important parsing, credential, alias, approval, import and source-reference boundaries. The 24-case evaluation produces 96 technique-comparison rows, with development and held-out parameter variants. These share author-created templates and are not a real-world incident dataset. Browser and production integration records are in [evaluation/integration](evaluation/integration).
 
-1. Inspect the bundled example or import a HAR. Select only the useful request sequence.
-2. Review Original and Shared views. Add a relationship if the developer knows which fields matter. A false equality can itself be important bug evidence.
-3. In Privacy review, choose Exclude, Alias or Keep. Credential-bearing fields are locked to Exclude. Contextual device AI can suggest fields, but it never silently changes your decisions.
-4. Inspect the complete outbound JSON, including field names and retained relationships. Confirm review and approve its revision. Edits reset approval; lost selected relationships block it.
-5. Prepare a deterministic handoff or analyze the approved packet with Firebase AI Logic. Observations and hypotheses are separate. Export Markdown and reviewed evidence JSON. Imported packets cannot be recertified against an unavailable source.
-
-## Firebase AI Logic and App Check
-
-Copy `.env.example` to `.env.local` and set your Firebase **public web configuration** and reCAPTCHA Enterprise **public site key**. Never place a service-account file, refresh token or App Check debug token in source or these public variables.
-
-1. Create a no-billing Spark Firebase project and register a web app.
-2. Enable AI Logic with Gemini Developer API. Verify a model available to that project's free tier; SDK installation does not establish model entitlement.
-3. Register the web app in App Check with reCAPTCHA Enterprise and allow the actual hosting and local-test domains. The included hosting configuration sets security headers; test App Check on the final origin.
-4. Build and deploy static output with `firebase deploy --only hosting --project YOUR_PROJECT_ID`. Use your own `.firebaserc` when forking this repository.
-
-No database, Authentication account or paid model feature is needed for the core task. Free service quotas are finite. The app offers local review/report/export when provider access fails; this fallback is explicitly labeled deterministic, not model inference.
-
-Private context review uses `InferenceMode.ONLY_ON_DEVICE`. The approved report path uses `PREFER_ON_DEVICE` or explicitly `ONLY_IN_CLOUD`. The actual source is taken from the SDK response. Raw incident objects are not accepted by the report adapter.
-
-Local inference requires supported desktop Chrome/hardware and a downloaded model. Check current Firebase hybrid guidance and Chrome requirements. API availability is not proof that inference ran. Nothing Phone (2a) is a mobile web review target, not a claimed Nano-supported device.
-
-- [Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started)
-- [Routing and actual inference source](https://firebase.google.com/docs/ai-logic/hybrid/web/configuration-options)
-- [Chrome device requirements](https://developer.chrome.com/docs/ai/prompt-api)
-- [Firebase pricing](https://firebase.google.com/docs/ai-logic/pricing)
-
-## Controlled capture
+To create a real network capture from an owned synthetic app:
 
 ```sh
 node scripts/fixture-server.mjs
 ```
 
-Open `http://127.0.0.1:5180`, open the Network panel, and click Load workspace B documents. Export that owned test capture, then import it into TraceFold. All values are synthetic. This test app deliberately violates its workspace contract; it is not a real customer incident.
+Open `http://127.0.0.1:5180`, open Chrome's Network panel and load the deliberately faulty workspace request. Export HAR and review it in TraceFold. All identities, credentials and incidents in these fixtures are synthetic.
 
-## Evidence and limitations
+## Deployment
 
-`npm test` checks important parser, privacy, aliasing, approval, import and report-reference boundaries. `npm run evaluate` writes case-level CSV/JSON for 24 author-created controlled cases split into development and held-out parameter variants. The variants share templates and are not an independent real-world dataset.
+```sh
+npm run build
+firebase deploy --only hosting --project YOUR_PROJECT_ID
+```
 
-The consistent-alias baseline and TraceFold retain the same transformed values by construction. This comparison cannot establish superiority in diagnostic preservation. The proposed additional value is explicit checking and review; user benefit needs separate testing. Contextual model quality, actual inference latency and owner preparation time are not supplied by the deterministic evaluation.
+When forking, change `.firebaserc` and `firebase.json` to your own project and hosting site. The static app needs no database or user account. Source and dependency versions are pinned; the official Rollup WebAssembly build supports environments that block native `.node` libraries.
 
-Checks establish only that selected facts retain their truth values. They do not prove privacy completeness, API correctness, root cause, authorization, causal ordering or a genuinely reproduced defect. Existing tools already provide sanitization, stable pseudonyms, bug capture and HAR analysis. TraceFold combines a scoped review and evidence-checking workflow; it does not claim to invent those techniques.
+## License and provenance
 
-See [architecture](docs/ARCHITECTURE.md) and [privacy boundaries](docs/PRIVACY.md). Untrusted request bodies and model content render as text; captured requests are never executed by the workbench.
-
-## License and attribution
-
-New application source is Apache-2.0. React, Vite, Lucide, Firebase and other dependencies retain their own licenses. The UI fonts are DM Sans and Manrope, distributed under the SIL Open Font License and served locally. Existing sanitizers and bug-reporting products informed the problem comparison; their implementations were not copied into this application. This is a new project; controlled fixtures are authored for it.
+Apache-2.0 for new application code. React, Firebase, Vite, Lucide and other dependencies retain their own licenses. Locally served DM Sans and Manrope fonts include SIL OFL notices. This is a new implementation for #BuildHybridAI 2026, developed with AI coding assistance. Previous projects informed interaction research; their application code was not copied. [Architecture](docs/ARCHITECTURE.md) · [Assets](docs/ASSETS.md) · [Submission readiness](docs/SUBMISSION_READINESS.md)

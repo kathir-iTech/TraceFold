@@ -1,4 +1,4 @@
-# Verification record — 22 November 2026
+# Verification record — release 0.2.0
 
 Live app: https://tracefold-3447.web.app
 
@@ -6,7 +6,8 @@ Live app: https://tracefold-3447.web.app
 
 - TypeScript project check passed with Firebase JS SDK 13.4.0.
 - Production Vite build passed using Rollup's official WebAssembly implementation. Windows Application Control blocked the native Rollup library; no security policy was changed.
-- 13 core tests passed: parsing/error boundaries, credential exclusion including nested fields, namespace-aware aliases, relationship loss, missing evidence, approval revision matching, rejection of invalid model references, imported-packet trust and deterministic report export.
+- 16 core tests passed on 27 November: parsing/error boundaries, credential exclusion including nested fields, namespace-aware aliases, relationship loss, missing evidence, approval revision matching, rejection of invalid model references, imported-packet trust, deterministic report export, truncated identifiers, missing timestamps, and HAR-versus-packet format dispatch.
+- The redesigned interface passed 13 local browser workflow checks: positive desktop column spacing, visible primary mismatch, approval blocked after evidence loss, credential exclusion, automatic local handoff, both downloads, actual Firebase cloud explanation, invalidation after edits, imported-packet trust, modal keyboard dismissal, usage guide, reviewer notes and five viewport widths from 360 to 1366 pixels without page overflow. No browser page errors occurred. This record is separate from the original production checks below; the redesigned hosted release is being verified separately.
 - Browser workflow passed nine checks: initial workspace relation; deliberately collapsed aliases detected; reviewed approval; Markdown/JSON downloads; export disabled after edits; missing evidence remains unchecked; reopened packet not recertified; Escape dismissal; 412px mobile layout without horizontal overflow. No page errors or external requests were observed during this deterministic workflow.
 - Captured actual HTTP traffic from the owned synthetic test app through Playwright HAR recording. Imported that file through the browser worker and confirmed its workspace relationship through the UI.
 - Local-development and hosted-production workflows both exchanged a reCAPTCHA Enterprise token with App Check (HTTP 200) and generated a report through Firebase AI Logic (HTTP 200). The SDK reported `IN_CLOUD` for the explicit cloud action. Seeded private values were absent from the inspected model request.
@@ -22,7 +23,7 @@ The consistent-alias baseline and TraceFold tie on retained values by constructi
 
 ## Still unverified
 
-- Actual on-device Gemini inference on supported hardware. This laptop exposes an unavailable device model and cannot supply that evidence. A borrowed supported computer is required; no model result or replay is substituted for it.
+- Actual on-device Gemini inference. This laptop reports its model unavailable and no borrowed hardware is available. Public hosted-runner experiments have offered and downloaded a native Chrome model, but have not yet returned an accepted Firebase `ON_DEVICE` result. One subsequent run stopped because the updated release had not deployed. Availability and model downloads are not inference proof; no replay or cloud fallback is substituted.
 - Independent users or real customer incidents. The real network capture above still comes from an intentionally faulty, owned synthetic test app.
 - General privacy completeness, root cause correctness or diagnostic coverage for arbitrary APIs. The checker verifies selected supported relationships only. Valid model references do not certify the interpretation.
 - The owner's manual usability rating and requested revisions.

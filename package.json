@@ -1,7 +1,7 @@
 {
   "name": "tracefold",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -10,7 +10,9 @@
     "test": "tsx --test tests/*.test.ts",
     "evaluate": "tsx scripts/evaluate.ts"
   },
-  "overrides": {"rollup": "$rollup"},
+  "overrides": {
+    "rollup": "$rollup"
+  },
   "dependencies": {
     "firebase": "13.4.0",
     "lucide-react": "0.468.0",
@@ -26,5 +28,12 @@
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vite": "6.4.6"
-  }
+  },
+  "description": "Review private network captures, preserve selected evidence, and prepare a shareable bug handoff with Firebase hybrid AI.",
+  "homepage": "https://tracefold-3447.web.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kathir-iTech/TraceFold.git"
+  },
+  "license": "Apache-2.0"
 }
